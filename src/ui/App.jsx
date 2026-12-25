@@ -65,40 +65,51 @@ function SourceLink({ id }) {
   );
 }
 
-// One note above the plan: a headline that always shows, and a list of facts
-// that starts closed. Open, the two notes push the schedule down to 683px on an
-// 800px-tall screen, and further on a phone, and the schedule is what people
-// come for. A fact's `short` sentence stays visible either way. The words all
-// come from src/data.
-function OffPlanNote({ id, label, headline, body, facts, what }) {
+// One notice above the plan: a headline that opens and closes the short lines
+// under it. Both start closed so the schedule stays near the top. The words
+// come from src/data, and the rulebook prints the same lines with their quotes.
+function Notice({ id, title, about, facts }) {
   const [open, setOpen] = useState(false);
+  const sources = [...new Set(facts.map((f) => f.source))];
   return (
-    <div className="note" role="note" aria-label={label}>
-      <b>{headline}</b> {body}{' '}
-      {facts.filter((f) => f.short).map((f) => (
-        <span key={f.offPlan}>{f.short} </span>
-      ))}
+    <div className="note">
       <button
         type="button"
-        className="note-toggle"
+        className="note-head"
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
       >
-        {open ? `Hide ${what}` : `Show ${what}`}
+        <span>
+          <b>{title}</b> {about}
+        </span>
+        <span className="note-action">{open ? 'Hide' : 'Show'}</span>
       </button>
-      <ul className={`note-list${open ? ' open' : ''}`} id={id}>
-        {facts.map((f) => (
-          <li key={f.offPlan}>
-            <b>{f.offPlan}:</b> <span>{f.claim}</span>
-            <span className="note-src">
-              <SourceLink id={f.source} />
-              {' · '}
-              <span className="note-date">checked {f.verified}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
+      <div id={id} hidden={!open}>
+        {open && (
+          <>
+            {facts.map((f) => (
+              <section className="note-topic" key={f.offPlan}>
+                <h3>{f.offPlan}</h3>
+                <ul>
+                  {f.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+            <p className="note-src">
+              {sources.length > 1 ? 'Sources: ' : 'Source: '}
+              {sources.map((key, i) => (
+                <span key={key}>
+                  {i > 0 && ' · '}
+                  <SourceLink id={key} />
+                </span>
+              ))}
+            </p>
+          </>
+        )}
+      </div>
     </div>
   );
 }
@@ -221,21 +232,17 @@ export default function App() {
         </div>
         {view === 'plan' && (
           <div className="banner">
-            <OffPlanNote
+            <Notice
               id="seasonal-doses"
-              label="Flu, RSV and COVID-19 guidance"
-              headline="Flu, RSV and COVID-19 are not included in this plan."
-              body="They follow the season, not fixed well-child ages."
+              title="Flu, RSV and COVID-19"
+              about="are not in this plan"
               facts={SEASONAL}
-              what="doses"
             />
-            <OffPlanNote
+            <Notice
               id="measles-timing"
-              label="Measles travel and outbreak timing"
-              headline="Measles doses may be needed earlier for international travel or a local outbreak."
-              body="The plan below stays on the routine ages."
+              title="Measles"
+              about="doses may be needed earlier for travel or an outbreak"
               facts={MEASLES_OFF_PLAN}
-              what="timing"
             />
           </div>
         )}

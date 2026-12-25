@@ -33,7 +33,18 @@ function Fact({ fact }) {
   const stale = daysStale(fact.verified) > STALE_DAYS;
   return (
     <div className={`fact${stale ? ' stale' : ''}`}>
-      <p className="fact-claim">{fact.claim}</p>
+      {fact.points ? (
+        <div className="fact-claim">
+          <b>{fact.offPlan}</b>
+          <ul>
+            {fact.points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <p className="fact-claim">{fact.claim}</p>
+      )}
       <blockquote>&ldquo;{fact.quote}&rdquo;</blockquote>
       <p className="fact-src">
         {source ? (
@@ -275,10 +286,7 @@ export default function Rulebook() {
         <h2>Flu, RSV and COVID-19</h2>
         <p className="quiet">Not included in the plan. These follow the season, not fixed well-child ages.</p>
         {SEASONAL.map((f) => (
-          <div className="rule-product" key={f.offPlan}>
-            <h4>{f.offPlan}</h4>
-            <Fact fact={f} />
-          </div>
+          <Fact fact={f} key={f.offPlan} />
         ))}
       </section>
     </main>

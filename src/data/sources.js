@@ -316,7 +316,7 @@ export const SOURCES = {
     tier: 'organization',
   },
   aapSeasonal2026: {
-    label: 'AAP 2026 schedule, flu, RSV and COVID-19 notes',
+    label: 'AAP 2026 schedule: flu, RSV and COVID-19 notes',
     edition: 'updated 2 September 2026, for the 2026–2027 season',
     url: 'https://downloads.aap.org/AAP/PDF/AAP-Immunization-Schedule.pdf',
     snapshot: '2026-12-25-aap-flu-rsv-covid.md',

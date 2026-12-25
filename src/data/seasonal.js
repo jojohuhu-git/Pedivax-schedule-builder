@@ -5,19 +5,19 @@
 // Kept apart from series.js on purpose: the planner walks every entry in
 // SERIES, and nothing here may ever become a planned dose.
 //
-// Same shape as a series fact, plus `offPlan`, the label it prints under, and an
-// optional `short`: one sentence that shows even while the details are closed,
-// for a rule nobody would think to go looking for.
+// Same shape as a series fact, except for two fields: `offPlan`, the label it
+// prints under, and `points`, short lines in place of one long `claim` (owner
+// request 2026-12-25: succinct and easy to scan). The quote carries the detail.
 // Re-read every autumn: AAP revises all three for each new season.
 export const SEASONAL = [
   {
     offPlan: 'Flu',
-    short: 'Children 6 months through 8 years may need 2 flu doses in one season.',
-    claim:
-      'Every year from 6 months of age. Ages 6 months through 8 years need 2 doses, at ' +
-      'least 4 weeks apart, if they had fewer than 2 flu doses in total before this ' +
-      'season (counting up to July 1) or their history is unknown. Give dose 2 even if ' +
-      'the child turns 9 in between. All other children need 1 dose.',
+    points: [
+      'Every year from 6 months of age.',
+      'Ages 6 months–8 years: 2 doses, at least 4 weeks apart, if fewer than 2 flu doses in all past seasons, or unknown history.',
+      'Still give dose 2 if the child turns 9 in between.',
+      'Everyone else: 1 dose.',
+    ],
     source: 'aapSeasonal2026',
     verified: '2026-12-25',
     quote:
@@ -29,14 +29,12 @@ export const SEASONAL = [
   },
   {
     offPlan: 'RSV',
-    claim:
-      '1 dose of RSV antibody (Beyfortus or Enflonsia) for infants under 8 months born ' +
-      'during or entering their first RSV season, October through March in most of the ' +
-      'continental US. Born in season: within 1 week of birth. Born outside it: shortly ' +
-      'before or during the season. Not needed if the RSV vaccine was given during this ' +
-      'pregnancy, at least 14 days before birth. High-risk children 8-19 months, ' +
-      'including all American Indian and Alaska Native children: 1 dose of Beyfortus ' +
-      'before their second season.',
+    points: [
+      '1 antibody dose for infants under 8 months in their first RSV season (October–March in most of the US).',
+      'Born in season: give it within 1 week of birth.',
+      'Not needed if the RSV vaccine was given in this pregnancy, at least 14 days before birth.',
+      'Ages 8–19 months, if high risk or American Indian or Alaska Native: 1 dose of Beyfortus before the second season.',
+    ],
     source: 'aapSeasonal2026',
     verified: '2026-12-25',
     quote:
@@ -52,13 +50,10 @@ export const SEASONAL = [
   },
   {
     offPlan: 'COVID-19',
-    claim:
-      'Ages 6-23 months: 2 doses of Spikevax, 4-8 weeks apart, if never vaccinated; 1 ' +
-      'dose of Spikevax, at least 8 weeks after the last dose, if the first series is ' +
-      'complete. Ages 2-18 years: 1 dose for a child who is at high risk, never ' +
-      'vaccinated against COVID-19, living in a group setting, or living with someone at ' +
-      'high risk. Offer 1 dose to any other child whose family wants it. Use the most ' +
-      'recently updated vaccine.',
+    points: [
+      'Ages 6–23 months, never vaccinated: 2 doses, 4–8 weeks apart. First series already complete: 1 dose.',
+      'Ages 2–18 years: 1 dose if never vaccinated or in an AAP risk group. Offer 1 dose to everyone else.',
+    ],
     source: 'aapSeasonal2026',
     verified: '2026-12-25',
     quote:
