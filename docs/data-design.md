@@ -216,6 +216,9 @@ years **and** at least 6 months after dose 3).
   for a situation the app does not plan for. `App.jsx` prints these beside the plan and the
   rulebook prints them with every other fact. Nothing in `src/logic/` reads the field, so it
   cannot move a dose.
+- **`seasonal.js`** — flu, RSV and COVID-19 guidance. Same fact shape plus `offPlan`, and an
+  optional `short` sentence that shows even while the note above the plan is closed. It is
+  not part of `SERIES`, so the planner cannot schedule from it. Re-read it every autumn.
 - **`insertMinAgeDays`/`insertMaxAgeDays`** — the package-insert age range, recorded
   alongside the CDC/ACIP-governed `minAgeDays`/`maxAgeDays` that `cover.js` actually
   enforces, so a gap between the two (Rotarix, RotaTeq: both inserts want the series

@@ -153,6 +153,15 @@ h1 {
   flex-direction: column;
   gap: 8px;
 }
+/* Side by side where there is room, so an opened note keeps a readable line
+   length and pushes the schedule down less. */
+@media (min-width: 1000px) {
+  .banner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
 .note {
   border: 1px solid var(--line);
   border-left: 3px solid var(--warn-line);
@@ -184,25 +193,18 @@ h1 {
 .note-date {
   white-space: nowrap;
 }
-/* Phone only: see MeaslesNote in App.jsx. Above 860px the list always shows
-   and the button never does. */
+/* The list starts closed at every width: see OffPlanNote in App.jsx. */
 .note-toggle {
-  display: none;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
 }
-@media (max-width: 860px) {
-  .note-toggle {
-    display: inline;
-    padding: 0;
-    border: none;
-    background: none;
-    font: inherit;
-    color: var(--accent);
-    text-decoration: underline;
-    cursor: pointer;
-  }
-  .note-list:not(.open) {
-    display: none;
-  }
+.note-list:not(.open) {
+  display: none;
 }
 
 .wrap {
@@ -822,14 +824,16 @@ footer {
 .rule-jump a:hover {
   border-color: var(--accent);
 }
-.rule-series {
+.rule-series,
+.rule-seasonal {
   border-top: 1px solid var(--line);
   padding-block: 20px;
 }
 .rule-series:first-of-type {
   border-top: none;
 }
-.rule-series h2 {
+.rule-series h2,
+.rule-seasonal h2 {
   font-size: 18px;
   font-weight: 600;
   margin-bottom: 8px;

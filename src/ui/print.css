@@ -21,7 +21,8 @@
     padding: 0;
   }
   .visit,
-  .rule-series {
+  .rule-series,
+  .rule-seasonal {
     break-inside: avoid;
   }
   a {

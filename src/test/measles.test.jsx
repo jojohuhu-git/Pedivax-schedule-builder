@@ -80,8 +80,8 @@ describe('measles travel and outbreak note', () => {
     }
   });
 
-  // The media query that hides the list on a phone lives in theme.css and is
-  // not exercised here; this covers the button and the headline above it.
+  // The rule that hides the closed list lives in theme.css and is not exercised
+  // here; this covers the button and the headline above it.
   it('names both situations in the headline and opens the details on tap', async () => {
     render(<App />);
     const note = screen.getByRole('note', { name: /measles/i });

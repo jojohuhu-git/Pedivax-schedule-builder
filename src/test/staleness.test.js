@@ -5,6 +5,7 @@
 // real clock is exactly what should gate this one check.
 import { describe, expect, it } from 'vitest';
 import { SERIES } from '../data/series.js';
+import { SEASONAL } from '../data/seasonal.js';
 import { PRODUCTS } from '../data/products.js';
 
 const TWELVE_MONTHS_DAYS = 365;
@@ -21,6 +22,7 @@ function allFacts() {
   for (const product of PRODUCTS) {
     product.facts.forEach((fact, i) => entries.push([`product ${product.name} fact ${i}`, fact]));
   }
+  SEASONAL.forEach((fact) => entries.push([`seasonal ${fact.offPlan}`, fact]));
   return entries;
 }
 

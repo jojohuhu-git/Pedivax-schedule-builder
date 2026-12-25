@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { PRODUCTS } from '../data/products.js';
 import { SERIES } from '../data/series.js';
+import { SEASONAL } from '../data/seasonal.js';
 import { SOURCES } from '../data/sources.js';
 import { buildPlan } from '../logic/plan.js';
 import { scorePlan } from '../logic/score.js';
@@ -64,27 +65,30 @@ function SourceLink({ id }) {
   );
 }
 
-// The headline names both situations so it is useful on its own: on a phone the
-// details start closed (theme.css, 860px), because the open list is over 500px tall
-// and the schedule has to stay near the top there (decision 2026-09-26). Same
-// pattern as Formulary's checklist; on a wider screen the list always shows.
-function MeaslesNote() {
+// One note above the plan: a headline that always shows, and a list of facts
+// that starts closed. Open, the two notes push the schedule down to 683px on an
+// 800px-tall screen, and further on a phone, and the schedule is what people
+// come for. A fact's `short` sentence stays visible either way. The words all
+// come from src/data.
+function OffPlanNote({ id, label, headline, body, facts, what }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="note" role="note" aria-label="Measles travel and outbreak timing">
-      <b>Measles doses may be needed earlier for international travel or a local outbreak.</b>{' '}
-      The plan below stays on the routine ages.{' '}
+    <div className="note" role="note" aria-label={label}>
+      <b>{headline}</b> {body}{' '}
+      {facts.filter((f) => f.short).map((f) => (
+        <span key={f.offPlan}>{f.short} </span>
+      ))}
       <button
         type="button"
         className="note-toggle"
         aria-expanded={open}
-        aria-controls="measles-timing"
+        aria-controls={id}
         onClick={() => setOpen((o) => !o)}
       >
-        {open ? 'Hide timing' : 'Show timing'}
+        {open ? `Hide ${what}` : `Show ${what}`}
       </button>
-      <ul className={`note-list${open ? ' open' : ''}`} id="measles-timing">
-        {MEASLES_OFF_PLAN.map((f) => (
+      <ul className={`note-list${open ? ' open' : ''}`} id={id}>
+        {facts.map((f) => (
           <li key={f.offPlan}>
             <b>{f.offPlan}:</b> <span>{f.claim}</span>
             <span className="note-src">
@@ -217,12 +221,22 @@ export default function App() {
         </div>
         {view === 'plan' && (
           <div className="banner">
-            <div className="note">
-              <b>Not included in this plan:</b> influenza (every year from 6 months) and COVID-19 (per current
-              season) follow their own annual cadence, not fixed well-child ages. RSV antibody is seasonal and is
-              not a vaccine series. Give these alongside the plan below.
-            </div>
-            <MeaslesNote />
+            <OffPlanNote
+              id="seasonal-doses"
+              label="Flu, RSV and COVID-19 guidance"
+              headline="Flu, RSV and COVID-19 are not included in this plan."
+              body="They follow the season, not fixed well-child ages."
+              facts={SEASONAL}
+              what="doses"
+            />
+            <OffPlanNote
+              id="measles-timing"
+              label="Measles travel and outbreak timing"
+              headline="Measles doses may be needed earlier for international travel or a local outbreak."
+              body="The plan below stays on the routine ages."
+              facts={MEASLES_OFF_PLAN}
+              what="timing"
+            />
           </div>
         )}
       </header>

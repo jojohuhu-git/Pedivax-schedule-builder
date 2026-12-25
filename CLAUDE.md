@@ -56,7 +56,7 @@ paths are case-sensitive).
 data is explicitly draft and has already produced at least one silently wrong schedule
 (see "Found while mocking up" in decisions.md).
 
-## The Four Data Files (`src/data/`)
+## The Data Files (`src/data/`)
 
 - **`visits.js`** — the well-child visit calendar. `ageDays` is nominal, for interval
   arithmetic only — nothing prints it, and nothing here is a real date.
@@ -70,6 +70,9 @@ data is explicitly draft and has already produced at least one silently wrong sc
 - **`products.js`** — one entry per product: `covers[].doses` (the dose-number licence —
   get this wrong and the schedule is illegal), `lineage` (a preference, never a bar),
   `setsSeriesLength`, `cannotBeBooster`, `retired` (products are retired, never deleted).
+- **`seasonal.js`** (added 2026-12-25) — flu, RSV and COVID-19 guidance for the note above
+  the plan and the end of the rulebook. Not part of `SERIES`, so it can never become a
+  planned dose. Re-read against AAP every autumn.
 
 Full field shapes and worked examples: [docs/data-design.md](docs/data-design.md).
 
