@@ -27,7 +27,7 @@ beforeEach(() => {
 const offPlan = SERIES.MMR.facts.filter((f) => f.offPlan);
 
 describe('MMR minimum interval — 3 months applies only between two MMRV doses', () => {
-  const interval = SERIES.MMR.facts.find((f) => /minimum interval/i.test(f.claim));
+  const interval = SERIES.MMR.facts.find((f) => f.offPlan === 'Minimum spacing');
 
   it('never says one MMRV dose is enough to trigger the 3-month minimum', () => {
     for (const fact of [...SERIES.MMR.facts, ...SERIES.VAR.facts, ...PRODUCTS.flatMap((p) => p.facts)]) {
@@ -43,18 +43,32 @@ describe('MMR minimum interval — 3 months applies only between two MMRV doses'
 });
 
 describe('measles travel and outbreak note', () => {
-  it('covers travel and a local outbreak, each sourced to an organization', () => {
-    expect(offPlan.map((f) => f.offPlan)).toEqual(['International travel', 'Washington outbreak']);
+  it('covers travel, a local outbreak and the spacing both rely on, each sourced to an organization', () => {
+    expect(offPlan.map((f) => f.offPlan)).toEqual([
+      'International travel',
+      'Local outbreak',
+      'Minimum spacing',
+    ]);
     for (const fact of offPlan) expect(SOURCES[fact.source].tier).toBe('organization');
   });
 
-  it('keeps the point that Washington DOH does not recommend a dose before 12 months for a local outbreak', () => {
-    const outbreak = offPlan.find((f) => f.offPlan === 'Washington outbreak');
-    expect(outbreak.claim).toMatch(/not recommending MMR before 12 months/);
-    expect(outbreak.quote).toMatch(/NOT recommending MMR prior to 12 months of age/);
+  it('defers to the health department on doses before 12 months, and says they do not count', () => {
+    const { claim, quote } = offPlan.find((f) => f.offPlan === 'Local outbreak');
+    expect(claim).toMatch(/follow the state or local health department/);
+    expect(claim).toMatch(/does not count toward the 2-dose series/);
+    expect(quote).toMatch(/Follow the guidance of your state or local health department/);
   });
 
-  it("shows on the plan screen, word for word from the data file, with a link to DOH's current outbreak list", () => {
+  // Owner decision 2026-12-25: the outbreak advice is for any clinic, not one state.
+  it('names no single state anywhere in the measles advice', () => {
+    for (const fact of offPlan) {
+      expect(`${fact.offPlan} ${fact.claim} ${SOURCES[fact.source].label}`).not.toMatch(/washington/i);
+    }
+    render(<App />);
+    expect(screen.getByRole('note', { name: /measles/i })).not.toHaveTextContent(/washington/i);
+  });
+
+  it("shows on the plan screen, word for word from the data file, with a link to each source", () => {
     render(<App />);
     const note = screen.getByRole('note', { name: /measles/i });
     for (const fact of offPlan) {
@@ -64,9 +78,6 @@ describe('measles travel and outbreak note', () => {
         SOURCES[fact.source].url
       );
     }
-    expect(
-      within(note).getByRole('link', { name: SOURCES.waDohMeaslesCases.label })
-    ).toHaveAttribute('href', SOURCES.waDohMeaslesCases.url);
   });
 
   // The media query that hides the list on a phone lives in theme.css and is
@@ -74,7 +85,7 @@ describe('measles travel and outbreak note', () => {
   it('names both situations in the headline and opens the details on tap', async () => {
     render(<App />);
     const note = screen.getByRole('note', { name: /measles/i });
-    expect(note.querySelector('b')).toHaveTextContent(/international travel or a Washington outbreak/);
+    expect(note.querySelector('b')).toHaveTextContent(/international travel or a local outbreak/);
     const button = within(note).getByRole('button', { name: 'Show timing' });
     expect(button).toHaveAttribute('aria-expanded', 'false');
     await userEvent.click(button);

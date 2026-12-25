@@ -16,14 +16,18 @@ table, which had words added that are not in the table. That copy is corrected t
 
 **What was missing and is added.** A note beside the plan, and the same sentences in the
 rulebook, for the two situations that move measles doses earlier: international travel
-(AAP's wording) and a Washington county with an active outbreak (DOH's wording). Owner
-decision: information only, planned ages stay the same.
+(AAP's wording) and a local outbreak (immunize.org's wording). Owner decisions: information
+only, planned ages stay the same; and the outbreak advice applies to any clinic, not
+Washington alone.
 
-**Recorded, not applied.** DOH also says a second dose "may be considered" before 4–6 years
+**Recorded, not applied.** Two points in DOH's outbreak document are specific to
+Washington, so the app leaves them to the health department: DOH is not recommending MMR
+before 12 months, and it says dose 2 "should" be given as soon as eligible, where
+immunize.org says to "consider" it. DOH also says a second dose "may be considered" before 4–6 years
 where there is no outbreak. The adult table on page 2 of the routine document is outside
 this app's birth-to-18 scope.
 
-**Authority.** Washington DOH is cited for the outbreak note only. It agrees with AAP and
-CDC on every interval, so there was no disagreement to settle.
+**Authority.** Washington DOH is not cited in the app for measles. The two PDFs were what the
+app was checked against; their quotes are in `../sources/2026-12-25-wa-doh-measles.md`.
 
 **Other apps that owe this change:** none (MeningoVax and PneumoVax do not cover measles).

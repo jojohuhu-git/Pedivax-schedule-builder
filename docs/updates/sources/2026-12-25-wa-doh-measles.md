@@ -1,6 +1,8 @@
 # Snapshot: Washington State DOH measles vaccine guidance
 
-Fetched live 2026-12-25 via the `verify-clinical-source` skill.
+Fetched live 2026-12-25 via the `verify-clinical-source` skill. Kept as the record of what the
+app was checked against. The app does not cite these; its outbreak wording comes from
+`2026-12-25-mmr-outbreak.md`.
 
 ## Interim Pediatric Measles Outbreak Vaccination Recommendations (DOH 130-104)
 URL: https://doh.wa.gov/sites/default/files/2026-01/130104-WA-MMRGuidance.pdf
@@ -39,4 +41,4 @@ URL: https://doh.wa.gov/you-and-your-family/illness-and-disease-z/measles/measle
 
 > This webpage is updated as cases are reported.
 
-Cited only as a link to the current list. The app states no case count or county status.
+Read for context only.

@@ -65,14 +65,14 @@ function SourceLink({ id }) {
 }
 
 // The headline names both situations so it is useful on its own: on a phone the
-// details start closed (theme.css, 860px), because the open list is 529px tall
+// details start closed (theme.css, 860px), because the open list is over 500px tall
 // and the schedule has to stay near the top there (decision 2026-09-26). Same
 // pattern as Formulary's checklist; on a wider screen the list always shows.
 function MeaslesNote() {
   const [open, setOpen] = useState(false);
   return (
     <div className="note" role="note" aria-label="Measles travel and outbreak timing">
-      <b>Measles doses may be needed earlier for international travel or a Washington outbreak.</b>{' '}
+      <b>Measles doses may be needed earlier for international travel or a local outbreak.</b>{' '}
       The plan below stays on the routine ages.{' '}
       <button
         type="button"
@@ -91,12 +91,6 @@ function MeaslesNote() {
               <SourceLink id={f.source} />
               {' · '}
               <span className="note-date">checked {f.verified}</span>
-              {f.currentStatus && (
-                <>
-                  {' · '}
-                  <SourceLink id={f.currentStatus} />
-                </>
-              )}
             </span>
           </li>
         ))}

@@ -315,20 +315,11 @@ export const SOURCES = {
     snapshot: '2026-09-25-mmr-varicella.md',
     tier: 'organization',
   },
-  // Washington DOH is cited ONLY for the measles outbreak note beside the plan
-  // (owner decision 2026-12-25). It never sets a planned dose's age.
-  waDohMeaslesOutbreak: {
-    label: 'Washington State DOH, Interim Pediatric Measles Outbreak Vaccination Recommendations',
-    edition: 'DOH 130-104, updated April 14, 2026 — interim, may be updated',
-    url: 'https://doh.wa.gov/sites/default/files/2026-01/130104-WA-MMRGuidance.pdf',
-    snapshot: '2026-12-25-wa-doh-measles.md',
-    tier: 'organization',
-  },
-  waDohMeaslesCases: {
-    label: 'Washington State DOH, current measles cases by county',
-    edition: 'updated as cases are reported (accessed 2026-12-25)',
-    url: 'https://doh.wa.gov/you-and-your-family/illness-and-disease-z/measles/measles-cases-washington-state',
-    snapshot: '2026-12-25-wa-doh-measles.md',
+  immunizeMmrAskExperts: {
+    label: 'immunize.org Ask the Experts — MMR',
+    edition: 'answer last reviewed August 10, 2026',
+    url: 'https://www.immunize.org/ask-experts/topic/mmr/',
+    snapshot: '2026-12-25-mmr-outbreak.md',
     tier: 'organization',
   },
   insertMMRII: {

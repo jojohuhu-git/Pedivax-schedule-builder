@@ -215,8 +215,7 @@ years **and** at least 6 months after dose 3).
 - **`offPlan`** (on a series fact) — a label such as `'International travel'`, marking advice
   for a situation the app does not plan for. `App.jsx` prints these beside the plan and the
   rulebook prints them with every other fact. Nothing in `src/logic/` reads the field, so it
-  cannot move a dose. `currentStatus` optionally names a second source to link to when the
-  situation itself changes over time (the DOH measles case list).
+  cannot move a dose.
 - **`insertMinAgeDays`/`insertMaxAgeDays`** — the package-insert age range, recorded
   alongside the CDC/ACIP-governed `minAgeDays`/`maxAgeDays` that `cover.js` actually
   enforces, so a gap between the two (Rotarix, RotaTeq: both inserts want the series

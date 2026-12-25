@@ -601,18 +601,6 @@ export const SERIES = {
       },
       {
         claim:
-          'Minimum age for dose 1 is 12 months; minimum interval to dose 2 is 4 ' +
-          'weeks, or 3 months only when both doses are MMRV (ProQuad). Neither floor ' +
-          "binds this app's on-time plan, which spaces the two doses years apart.",
-        source: 'cdc2025MmrVarNotes',
-        verified: '2026-12-25',
-        quote:
-          'minimum age: 12 months for routine vaccination ... 2-dose series at least ' +
-          '4 weeks apart* ... * Note: If MMRV is used, the minimum interval between ' +
-          'MMRV doses is 3 months',
-      },
-      {
-        claim:
           'CDC 2025 recommends separate MMR and varicella for dose 1 (12-47 months), ' +
           'with MMRV only if the family prefers it. AAP expresses no preference at ' +
           'dose 1 — so there is no real disagreement to resolve there. At dose 2, AAP ' +
@@ -648,24 +636,37 @@ export const SERIES = {
           'least 2 weeks before departure',
       },
       {
-        offPlan: 'Washington outbreak',
+        offPlan: 'Local outbreak',
         claim:
-          'For children who live in or visit a county with an active measles outbreak: ' +
-          'dose 1 immediately once the child is 12 months or older, then dose 2 as soon ' +
-          'as eligible instead of at 4-6 years. That is 28 days after dose 1, or 3 months when both ' +
-          'doses are MMRV (ProQuad). Washington DOH is not recommending MMR before 12 ' +
-          'months for an outbreak within the state.',
-        source: 'waDohMeaslesOutbreak',
+          'Where there are measles cases in the community, follow the state or local ' +
+          'health department. Consider giving dose 1 at 12 months, and dose 2 at the ' +
+          'minimum interval instead of waiting until 4-6 years. Infants 6-11 months: the ' +
+          'health department advises whether to give an early dose. An early dose does ' +
+          'not count toward the 2-dose series.',
+        source: 'immunizeMmrAskExperts',
         verified: '2026-12-25',
         quote:
-          'Should receive second dose of MMR or MMRV as soon as eligible: If first dose ' +
-          'was MMR, receive second MMR or MMRV dose at least 28 days later. If first ' +
-          'dose was MMRV, receive MMR at least 28 days later or MMRV at least 3 months ' +
-          'later. ... At this time, Washington State Department of Health is NOT ' +
-          'recommending MMR prior to 12 months of age.',
-        // Whether a county counts as "active" changes week to week, so the
-        // app links to DOH's own list and never states a status itself.
-        currentStatus: 'waDohMeaslesCases',
+          'In certain circumstances, MMR is recommended for infants age 6 through 11 ' +
+          'months. Follow the guidance of your state or local health department ... Do ' +
+          'not count any dose of MMR vaccine as part of the 2-dose series if it is ' +
+          'administered more than 4 days before a child’s first birthday. ... In the ' +
+          'case of a local outbreak, you also might consider vaccinating children age 12 ' +
+          'months and older at the minimum age (12 months, instead of 12 through 15 ' +
+          'months) and giving the second dose 4 weeks later (at the minimum interval) ' +
+          'instead of waiting until age 4 through 6 years.',
+      },
+      {
+        offPlan: 'Minimum spacing',
+        claim:
+          'Routine minimum age for dose 1 is 12 months; minimum interval to dose 2 is 4 ' +
+          'weeks, or 3 months only when both doses are MMRV (ProQuad). Neither floor ' +
+          "binds this app's on-time plan, which spaces the two doses years apart.",
+        source: 'cdc2025MmrVarNotes',
+        verified: '2026-12-25',
+        quote:
+          'minimum age: 12 months for routine vaccination ... 2-dose series at least ' +
+          '4 weeks apart* ... * Note: If MMRV is used, the minimum interval between ' +
+          'MMRV doses is 3 months',
       },
     ],
   },
