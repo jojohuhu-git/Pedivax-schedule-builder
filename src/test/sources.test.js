@@ -10,6 +10,7 @@
 // decision, for any product, at any dose it's licensed for.
 import { describe, expect, it } from 'vitest';
 import { SERIES } from '../data/series.js';
+import { SEASONAL } from '../data/seasonal.js';
 import { PRODUCTS } from '../data/products.js';
 import { SOURCES } from '../data/sources.js';
 import { VISITS } from '../data/visits.js';
@@ -23,6 +24,7 @@ function allFacts() {
   for (const product of PRODUCTS) {
     product.facts.forEach((fact, i) => entries.push([`product ${product.name} fact ${i}`, fact]));
   }
+  SEASONAL.forEach((fact) => entries.push([`seasonal ${fact.offPlan}`, fact]));
   return entries;
 }
 

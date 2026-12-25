@@ -8,6 +8,7 @@
 // page's dose counts can never quietly drift from what plan.js actually
 // builds.
 import { SERIES } from '../data/series.js';
+import { SEASONAL } from '../data/seasonal.js';
 import { PRODUCTS } from '../data/products.js';
 import { SOURCES } from '../data/sources.js';
 import { VISITS, VISIT_INDEX } from '../data/visits.js';
@@ -32,7 +33,18 @@ function Fact({ fact }) {
   const stale = daysStale(fact.verified) > STALE_DAYS;
   return (
     <div className={`fact${stale ? ' stale' : ''}`}>
-      <p className="fact-claim">{fact.claim}</p>
+      {fact.points ? (
+        <div className="fact-claim">
+          <b>{fact.offPlan}</b>
+          <ul>
+            {fact.points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <p className="fact-claim">{fact.claim}</p>
+      )}
       <blockquote>&ldquo;{fact.quote}&rdquo;</blockquote>
       <p className="fact-src">
         {source ? (
@@ -250,6 +262,10 @@ export default function Rulebook() {
               ))}
           </span>
         ))}
+        <span className="jump-block">
+          <span className="jump-sep" aria-hidden="true" />
+          <a href="#seasonal">Flu, RSV, COVID-19</a>
+        </span>
       </nav>
       <p className="note">
         <b>This page is generated from the same data the planner uses.</b> Every rule below is
@@ -266,6 +282,13 @@ export default function Rulebook() {
       {Object.values(SERIES).map((series) => (
         <SeriesRule series={series} key={series.key} />
       ))}
+      <section className="rule-seasonal" id="seasonal">
+        <h2>Flu, RSV and COVID-19</h2>
+        <p className="quiet">Not included in the plan. These follow the season, not fixed well-child ages.</p>
+        {SEASONAL.map((f) => (
+          <Fact fact={f} key={f.offPlan} />
+        ))}
+      </section>
     </main>
   );
 }

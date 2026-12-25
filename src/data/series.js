@@ -617,15 +617,15 @@ export const SERIES = {
           'MMR plus monovalent varicella to minimize the number of injections.',
       },
       // `offPlan` marks a fact about a situation this app does not plan for.
-      // App.jsx prints these beside the plan, under the label given here;
+      // App.jsx prints these above the plan, under the label given here, as the
+      // short lines in `points` (which stand in for `claim`);
       // nothing in src/logic reads the field, so it can never move a dose.
       {
         offPlan: 'International travel',
-        claim:
-          'Infants 6-11 months: 1 MMR dose at least 2 weeks before international ' +
-          'travel. It does not count toward the 2-dose series, which still starts at ' +
-          '12 months or older. Children 12 months or older: 2 doses at least 4 weeks apart, with ' +
-          'the second at least 2 weeks before departure.',
+        points: [
+          'Ages 6–11 months: 1 early dose, at least 2 weeks before travel. It does not count toward the 2-dose series.',
+          'Ages 12 months and older: 2 doses, at least 4 weeks apart, finished at least 2 weeks before travel.',
+        ],
         source: 'aapChildSchedule2026',
         verified: '2026-12-25',
         quote:
@@ -637,12 +637,10 @@ export const SERIES = {
       },
       {
         offPlan: 'Local outbreak',
-        claim:
-          'Where there are measles cases in the community, follow the state or local ' +
-          'health department. Consider giving dose 1 at 12 months, and dose 2 at the ' +
-          'minimum interval instead of waiting until 4-6 years. Infants 6-11 months: the ' +
-          'health department advises whether to give an early dose. An early dose does ' +
-          'not count toward the 2-dose series.',
+        points: [
+          'Ages 6–11 months: ask the health department about an early dose. It does not count toward the 2-dose series.',
+          'Ages 12 months and older: consider dose 2 at the minimum spacing, not at 4–6 years.',
+        ],
         source: 'immunizeMmrAskExperts',
         verified: '2026-12-25',
         quote:
@@ -657,10 +655,10 @@ export const SERIES = {
       },
       {
         offPlan: 'Minimum spacing',
-        claim:
-          'Routine minimum age for dose 1 is 12 months; minimum interval to dose 2 is 4 ' +
-          'weeks, or 3 months only when both doses are MMRV (ProQuad). Neither floor ' +
-          "binds this app's on-time plan, which spaces the two doses years apart.",
+        points: [
+          'Dose 2 can be given 4 weeks after dose 1.',
+          'Exception: 3 months between two ProQuad (MMRV) doses.',
+        ],
         source: 'cdc2025MmrVarNotes',
         verified: '2026-12-25',
         quote:

@@ -216,6 +216,10 @@ years **and** at least 6 months after dose 3).
   for a situation the app does not plan for. `App.jsx` prints these beside the plan and the
   rulebook prints them with every other fact. Nothing in `src/logic/` reads the field, so it
   cannot move a dose.
+- **`points`** — on an `offPlan` fact, short lines that stand in for `claim`. The notice above
+  the plan and the rulebook print the same lines; the quote carries the detail.
+- **`seasonal.js`** — flu, RSV and COVID-19 guidance, in the same `offPlan` + `points` shape. It
+  is not part of `SERIES`, so the planner cannot schedule from it. Re-read it every autumn.
 - **`insertMinAgeDays`/`insertMaxAgeDays`** — the package-insert age range, recorded
   alongside the CDC/ACIP-governed `minAgeDays`/`maxAgeDays` that `cover.js` actually
   enforces, so a gap between the two (Rotarix, RotaTeq: both inserts want the series

@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { PRODUCTS } from '../data/products.js';
 import { SERIES } from '../data/series.js';
+import { SEASONAL } from '../data/seasonal.js';
 import { SOURCES } from '../data/sources.js';
 import { buildPlan } from '../logic/plan.js';
 import { scorePlan } from '../logic/score.js';
@@ -64,37 +65,51 @@ function SourceLink({ id }) {
   );
 }
 
-// The headline names both situations so it is useful on its own: on a phone the
-// details start closed (theme.css, 860px), because the open list is over 500px tall
-// and the schedule has to stay near the top there (decision 2026-09-26). Same
-// pattern as Formulary's checklist; on a wider screen the list always shows.
-function MeaslesNote() {
+// One notice above the plan: a headline that opens and closes the short lines
+// under it. Both start closed so the schedule stays near the top. The words
+// come from src/data, and the rulebook prints the same lines with their quotes.
+function Notice({ id, title, about, facts }) {
   const [open, setOpen] = useState(false);
+  const sources = [...new Set(facts.map((f) => f.source))];
   return (
-    <div className="note" role="note" aria-label="Measles travel and outbreak timing">
-      <b>Measles doses may be needed earlier for international travel or a local outbreak.</b>{' '}
-      The plan below stays on the routine ages.{' '}
+    <div className="note">
       <button
         type="button"
-        className="note-toggle"
+        className="note-head"
         aria-expanded={open}
-        aria-controls="measles-timing"
+        aria-controls={id}
         onClick={() => setOpen((o) => !o)}
       >
-        {open ? 'Hide timing' : 'Show timing'}
+        <span>
+          <b>{title}</b> {about}
+        </span>
+        <span className="note-action">{open ? 'Hide' : 'Show'}</span>
       </button>
-      <ul className={`note-list${open ? ' open' : ''}`} id="measles-timing">
-        {MEASLES_OFF_PLAN.map((f) => (
-          <li key={f.offPlan}>
-            <b>{f.offPlan}:</b> <span>{f.claim}</span>
-            <span className="note-src">
-              <SourceLink id={f.source} />
-              {' · '}
-              <span className="note-date">checked {f.verified}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
+      <div id={id} hidden={!open}>
+        {open && (
+          <>
+            {facts.map((f) => (
+              <section className="note-topic" key={f.offPlan}>
+                <h3>{f.offPlan}</h3>
+                <ul>
+                  {f.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+            <p className="note-src">
+              {sources.length > 1 ? 'Sources: ' : 'Source: '}
+              {sources.map((key, i) => (
+                <span key={key}>
+                  {i > 0 && ' · '}
+                  <SourceLink id={key} />
+                </span>
+              ))}
+            </p>
+          </>
+        )}
+      </div>
     </div>
   );
 }
@@ -217,12 +232,18 @@ export default function App() {
         </div>
         {view === 'plan' && (
           <div className="banner">
-            <div className="note">
-              <b>Not included in this plan:</b> influenza (every year from 6 months) and COVID-19 (per current
-              season) follow their own annual cadence, not fixed well-child ages. RSV antibody is seasonal and is
-              not a vaccine series. Give these alongside the plan below.
-            </div>
-            <MeaslesNote />
+            <Notice
+              id="seasonal-doses"
+              title="Flu, RSV and COVID-19"
+              about="are not in this plan"
+              facts={SEASONAL}
+            />
+            <Notice
+              id="measles-timing"
+              title="Measles"
+              about="doses may be needed earlier for travel or an outbreak"
+              facts={MEASLES_OFF_PLAN}
+            />
           </div>
         )}
       </header>

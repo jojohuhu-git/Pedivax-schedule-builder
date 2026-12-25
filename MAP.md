@@ -17,7 +17,8 @@ Pedivax-schedule-builder/
 │   │   ├── visits.js    the well-child visit calendar
 │   │   ├── sources.js   every citable source, with edition and check date
 │   │   ├── series.js    one entry per vaccine: doses, timing, the facts behind them
-│   │   └── products.js  one entry per product: what it covers, its licensed ages
+│   │   ├── products.js  one entry per product: what it covers, its licensed ages
+│   │   └── seasonal.js  flu, RSV and COVID-19 guidance — shown beside the plan, never planned
 │   ├── logic/       the ONLY place a scheduling decision is made
 │   │   ├── cover.js       may this product give this dose at this visit?
 │   │   ├── seriesLength.js  which brand-length series applies?
