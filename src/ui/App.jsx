@@ -5,6 +5,8 @@
 // no patient information is ever entered or stored.
 import { useEffect, useRef, useState } from 'react';
 import { PRODUCTS } from '../data/products.js';
+import { SERIES } from '../data/series.js';
+import { SOURCES } from '../data/sources.js';
 import { buildPlan } from '../logic/plan.js';
 import { scorePlan } from '../logic/score.js';
 import Formulary from './Formulary.jsx';
@@ -47,6 +49,54 @@ function initialFormulary() {
   const fromUrl = decodeFormularyParam(new URLSearchParams(window.location.search).get('s'));
   if (fromUrl !== null) return fromUrl;
   return readStoredFormulary() ?? new Set();
+}
+
+// Measles is the one series with advice that depends on where a child lives or
+// is travelling, which this app never asks. The words come from series.js (the
+// facts marked `offPlan`), so this and the rulebook print the same sentences.
+const MEASLES_OFF_PLAN = SERIES.MMR.facts.filter((f) => f.offPlan);
+
+function SourceLink({ id }) {
+  return (
+    <a href={SOURCES[id].url} target="_blank" rel="noreferrer">
+      {SOURCES[id].label}
+    </a>
+  );
+}
+
+// The headline names both situations so it is useful on its own: on a phone the
+// details start closed (theme.css, 860px), because the open list is over 500px tall
+// and the schedule has to stay near the top there (decision 2026-09-26). Same
+// pattern as Formulary's checklist; on a wider screen the list always shows.
+function MeaslesNote() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="note" role="note" aria-label="Measles travel and outbreak timing">
+      <b>Measles doses may be needed earlier for international travel or a local outbreak.</b>{' '}
+      The plan below stays on the routine ages.{' '}
+      <button
+        type="button"
+        className="note-toggle"
+        aria-expanded={open}
+        aria-controls="measles-timing"
+        onClick={() => setOpen((o) => !o)}
+      >
+        {open ? 'Hide timing' : 'Show timing'}
+      </button>
+      <ul className={`note-list${open ? ' open' : ''}`} id="measles-timing">
+        {MEASLES_OFF_PLAN.map((f) => (
+          <li key={f.offPlan}>
+            <b>{f.offPlan}:</b> <span>{f.claim}</span>
+            <span className="note-src">
+              <SourceLink id={f.source} />
+              {' · '}
+              <span className="note-date">checked {f.verified}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 export default function App() {
@@ -172,6 +222,7 @@ export default function App() {
               season) follow their own annual cadence, not fixed well-child ages. RSV antibody is seasonal and is
               not a vaccine series. Give these alongside the plan below.
             </div>
+            <MeaslesNote />
           </div>
         )}
       </header>

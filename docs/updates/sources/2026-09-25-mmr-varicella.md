@@ -19,7 +19,22 @@ Page last reviewed: July 2, 2025
 URL: https://www.cdc.gov/vaccines/schedules/wcms-inc/child-schedule-table-catchup_TP4.html
 
 > MMR — minimum age for dose 1: 12 months; minimum interval dose 1 to dose
-> 2: 4 weeks (or 3 months if MMRV is used for either dose).
+> 2: 4 weeks.
+
+**Corrected 2026-12-25.** This snapshot used to add "(or 3 months if MMRV is used
+for either dose)" to the line above. Re-read live: this table does not mention MMRV
+at all, so those words were never in the source, and they were wrong. The real MMRV
+rule is in the CDC notes page and in AAP's schedule, in identical words:
+
+> Note: If MMRV is used, the minimum interval between MMRV doses is 3 months
+
+That is between two MMRV doses, not "either dose". CDC's notes page also says
+(MMR section, fetched live 2026-12-25; page last reviewed July 2, 2025):
+
+> Measles, mumps, and rubella vaccination (minimum age: 12 months for routine
+> vaccination)
+
+> Unvaccinated children and adolescents: 2-dose series at least 4 weeks apart*
 
 > Varicella — minimum age for dose 1: 12 months; minimum interval dose 1
 > to dose 2: 3 months.
@@ -124,3 +139,17 @@ MMR and Varicella both modeled as plain 2-dose series (like HepB/PCV/DTaP/
 IPV), no `variants[]` — same ages for both series, identical whichever
 product delivers them. ProQuad added as a `kind: 'combination'` product
 covering both series' doses 1-2, licensed 12 months through 12 years.
+
+## AAP schedule 2026, MMR special situations — added 2026-12-25
+URL: https://downloads.aap.org/AAP/PDF/AAP-Immunization-Schedule.pdf (page 10,
+fetched live 2026-12-25; PDF created 31 August 2026)
+
+> International travel
+> - Infants age 6–11 months: 1 dose at least 2 weeks before departure; revaccinate
+>   with 2-dose series at age 12–15 months (12 months for children in high-risk
+>   areas) and dose 2 as early as 4 weeks later.
+> - Children age 12 months or older: Unvaccinated: 2-dose series (separated by at
+>   least 4 weeks*) with the 2nd dose given at least 2 weeks before departure.
+>   Previously received 1 dose: administer dose 2 at least 4 weeks after dose 1*
+
+> *Note: If MMRV is used, the minimum interval between MMRV doses is 3 months.

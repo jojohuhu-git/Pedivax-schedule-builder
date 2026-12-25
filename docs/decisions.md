@@ -42,6 +42,7 @@
 | **The empty-visit line collapses consecutive ages into ranges, states itself in one sentence, and sits below the plan** rather than above it — its job is reassurance that no visit was silently dropped, which the reader wants after the schedule. No `<details>` toggle: it prints closed, and the printed page is the point. | 2026-09-26 |
 | **The checklist heading is "Your formulary"**, not "What we stock" — the word the code has used since it was written (`pedivax-formulary`, `encodeFormulary`, `initialFormulary`); the interface was the only place using a different one. It is also where the stocked count goes later. | 2026-09-26 |
 | **The antigen order is copied from the AAP/CDC schedule table, not derived.** "Order by age" does not settle it on its own — DTaP, Hib, pneumococcal, polio and rotavirus all start at the 2-month visit — so the tiebreak is the published table's own row order rather than a rule this app invents. A sequence clinicians already recognise beats a rule nobody has seen. The table must be fetched and quoted before any reordering; a remembered order is not a verified one. | 2026-09-26 |
+| **Measles travel and outbreak advice is a note beside the plan, never a change to it.** The plan stays on routine ages. International travel follows AAP. Outbreak advice is national, not specific to one state: it follows immunize.org and sends the clinician to their own state or local health department, which decides on doses before 12 months. | 2026-12-25 |
 
 ## Found while mocking up
 

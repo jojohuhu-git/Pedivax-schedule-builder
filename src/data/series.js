@@ -601,15 +601,6 @@ export const SERIES = {
       },
       {
         claim:
-          'Minimum age for dose 1 is 12 months; minimum interval to dose 2 is 4 ' +
-          "weeks (3 months if either dose is the MMRV combination). Neither floor " +
-          "binds this app's on-time plan, which spaces the two doses years apart.",
-        source: 'cdc2025MmrVarIntervals',
-        verified: '2026-09-25',
-        quote: 'Minimum age for dose 1: 12 months / minimum interval dose 1 to dose 2: 4 weeks',
-      },
-      {
-        claim:
           'CDC 2025 recommends separate MMR and varicella for dose 1 (12-47 months), ' +
           'with MMRV only if the family prefers it. AAP expresses no preference at ' +
           'dose 1 — so there is no real disagreement to resolve there. At dose 2, AAP ' +
@@ -624,6 +615,58 @@ export const SERIES = {
           'vaccine or MMRV for toddlers receiving their first immunization of this ' +
           'kind. ... For the 2nd dose at 4–6 years, MMRV generally is preferred over ' +
           'MMR plus monovalent varicella to minimize the number of injections.',
+      },
+      // `offPlan` marks a fact about a situation this app does not plan for.
+      // App.jsx prints these beside the plan, under the label given here;
+      // nothing in src/logic reads the field, so it can never move a dose.
+      {
+        offPlan: 'International travel',
+        claim:
+          'Infants 6-11 months: 1 MMR dose at least 2 weeks before international ' +
+          'travel. It does not count toward the 2-dose series, which still starts at ' +
+          '12 months or older. Children 12 months or older: 2 doses at least 4 weeks apart, with ' +
+          'the second at least 2 weeks before departure.',
+        source: 'aapChildSchedule2026',
+        verified: '2026-12-25',
+        quote:
+          'Infants age 6–11 months: 1 dose at least 2 weeks before departure; ' +
+          'revaccinate with 2-dose series at age 12–15 months (12 months for children ' +
+          'in high-risk areas) and dose 2 as early as 4 weeks later. ... Unvaccinated: ' +
+          '2-dose series (separated by at least 4 weeks*) with the 2nd dose given at ' +
+          'least 2 weeks before departure',
+      },
+      {
+        offPlan: 'Local outbreak',
+        claim:
+          'Where there are measles cases in the community, follow the state or local ' +
+          'health department. Consider giving dose 1 at 12 months, and dose 2 at the ' +
+          'minimum interval instead of waiting until 4-6 years. Infants 6-11 months: the ' +
+          'health department advises whether to give an early dose. An early dose does ' +
+          'not count toward the 2-dose series.',
+        source: 'immunizeMmrAskExperts',
+        verified: '2026-12-25',
+        quote:
+          'In certain circumstances, MMR is recommended for infants age 6 through 11 ' +
+          'months. Follow the guidance of your state or local health department ... Do ' +
+          'not count any dose of MMR vaccine as part of the 2-dose series if it is ' +
+          'administered more than 4 days before a child’s first birthday. ... In the ' +
+          'case of a local outbreak, you also might consider vaccinating children age 12 ' +
+          'months and older at the minimum age (12 months, instead of 12 through 15 ' +
+          'months) and giving the second dose 4 weeks later (at the minimum interval) ' +
+          'instead of waiting until age 4 through 6 years.',
+      },
+      {
+        offPlan: 'Minimum spacing',
+        claim:
+          'Routine minimum age for dose 1 is 12 months; minimum interval to dose 2 is 4 ' +
+          'weeks, or 3 months only when both doses are MMRV (ProQuad). Neither floor ' +
+          "binds this app's on-time plan, which spaces the two doses years apart.",
+        source: 'cdc2025MmrVarNotes',
+        verified: '2026-12-25',
+        quote:
+          'minimum age: 12 months for routine vaccination ... 2-dose series at least ' +
+          '4 weeks apart* ... * Note: If MMRV is used, the minimum interval between ' +
+          'MMRV doses is 3 months',
       },
     ],
   },

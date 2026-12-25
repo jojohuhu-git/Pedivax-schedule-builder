@@ -315,6 +315,13 @@ export const SOURCES = {
     snapshot: '2026-09-25-mmr-varicella.md',
     tier: 'organization',
   },
+  immunizeMmrAskExperts: {
+    label: 'immunize.org Ask the Experts — MMR',
+    edition: 'answer last reviewed August 10, 2026',
+    url: 'https://www.immunize.org/ask-experts/topic/mmr/',
+    snapshot: '2026-12-25-mmr-outbreak.md',
+    tier: 'organization',
+  },
   insertMMRII: {
     label: 'M-M-R II package insert (DailyMed)',
     edition: 'label revision 6/2026',
