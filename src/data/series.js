@@ -602,11 +602,14 @@ export const SERIES = {
       {
         claim:
           'Minimum age for dose 1 is 12 months; minimum interval to dose 2 is 4 ' +
-          "weeks (3 months if either dose is the MMRV combination). Neither floor " +
+          'weeks, or 3 months only when both doses are MMRV (ProQuad). Neither floor ' +
           "binds this app's on-time plan, which spaces the two doses years apart.",
-        source: 'cdc2025MmrVarIntervals',
-        verified: '2026-09-25',
-        quote: 'Minimum age for dose 1: 12 months / minimum interval dose 1 to dose 2: 4 weeks',
+        source: 'cdc2025MmrVarNotes',
+        verified: '2026-12-25',
+        quote:
+          'minimum age: 12 months for routine vaccination ... 2-dose series at least ' +
+          '4 weeks apart* ... * Note: If MMRV is used, the minimum interval between ' +
+          'MMRV doses is 3 months',
       },
       {
         claim:
@@ -624,6 +627,45 @@ export const SERIES = {
           'vaccine or MMRV for toddlers receiving their first immunization of this ' +
           'kind. ... For the 2nd dose at 4–6 years, MMRV generally is preferred over ' +
           'MMR plus monovalent varicella to minimize the number of injections.',
+      },
+      // `offPlan` marks a fact about a situation this app does not plan for.
+      // App.jsx prints these beside the plan, under the label given here;
+      // nothing in src/logic reads the field, so it can never move a dose.
+      {
+        offPlan: 'International travel',
+        claim:
+          'Infants 6-11 months: 1 MMR dose at least 2 weeks before international ' +
+          'travel. It does not count toward the 2-dose series, which still starts at ' +
+          '12 months or older. Children 12 months or older: 2 doses at least 4 weeks apart, with ' +
+          'the second at least 2 weeks before departure.',
+        source: 'aapChildSchedule2026',
+        verified: '2026-12-25',
+        quote:
+          'Infants age 6–11 months: 1 dose at least 2 weeks before departure; ' +
+          'revaccinate with 2-dose series at age 12–15 months (12 months for children ' +
+          'in high-risk areas) and dose 2 as early as 4 weeks later. ... Unvaccinated: ' +
+          '2-dose series (separated by at least 4 weeks*) with the 2nd dose given at ' +
+          'least 2 weeks before departure',
+      },
+      {
+        offPlan: 'Washington outbreak',
+        claim:
+          'For children who live in or visit a county with an active measles outbreak: ' +
+          'dose 1 immediately once the child is 12 months or older, then dose 2 as soon ' +
+          'as eligible instead of at 4-6 years. That is 28 days after dose 1, or 3 months when both ' +
+          'doses are MMRV (ProQuad). Washington DOH is not recommending MMR before 12 ' +
+          'months for an outbreak within the state.',
+        source: 'waDohMeaslesOutbreak',
+        verified: '2026-12-25',
+        quote:
+          'Should receive second dose of MMR or MMRV as soon as eligible: If first dose ' +
+          'was MMR, receive second MMR or MMRV dose at least 28 days later. If first ' +
+          'dose was MMRV, receive MMR at least 28 days later or MMRV at least 3 months ' +
+          'later. ... At this time, Washington State Department of Health is NOT ' +
+          'recommending MMR prior to 12 months of age.',
+        // Whether a county counts as "active" changes week to week, so the
+        // app links to DOH's own list and never states a status itself.
+        currentStatus: 'waDohMeaslesCases',
       },
     ],
   },
