@@ -152,6 +152,22 @@ describe('one source of truth — the rulebook prints an insert-age gap iff one 
     });
   }
 
+  // Both labels start at 2 months while CDC/ACIP allows 6 weeks (labels re-read
+  // 2026-12-25). ActHIB's age was blank and PedvaxHIB's was recorded as 6 weeks,
+  // so the rulebook showed no difference for either.
+  it.each(['ActHIB', 'PedvaxHIB'])('%s: says the label starts at 2 months and CDC/ACIP allows 6 weeks', (name) => {
+    const product = PRODUCTS.find((p) => p.name === name);
+    expect(insertGapNotes(product).map((n) => n.text)).toEqual([
+      `Package insert does not start ${name} before 2 months; this app follows CDC/ACIP, which allows it from 6 weeks.`,
+    ]);
+    expect(product.minAgeDays).toBe(42); // the age the planner uses does not change
+  });
+
+  it("PedvaxHIB: also gives the label's own warning against use before 6 weeks", () => {
+    const { facts } = PRODUCTS.find((p) => p.name === 'PedvaxHIB');
+    expect(facts.some((f) => /before 6 weeks/.test(f.claim) && /YOUNGER THAN 6 WEEKS/.test(f.quote))).toBe(true);
+  });
+
   it('has at least one real case to check (Rotavirus)', () => {
     const withGap = PRODUCTS.filter((p) => insertGapNotes(p).length > 0);
     expect(withGap.length).toBeGreaterThan(0);

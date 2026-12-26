@@ -366,7 +366,7 @@ export const SERIES = {
           'CDC/ACIP allows it as early as 12 months and governs. PedvaxHIB\'s insert ' +
           'already matches CDC exactly (12-15 months).',
         source: 'insertActHIB',
-        verified: '2026-09-25',
+        verified: '2026-12-25',
         quote:
           'A three-dose primary series administered at 2, 4, and 6 months of age. ' +
           'A single booster dose administered at 15-18 months of age.',

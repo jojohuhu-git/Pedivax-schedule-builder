@@ -103,6 +103,15 @@ describe('Rulebook', () => {
 
   it('prints no insert-age-gap line for a product whose insert and CDC/ACIP ranges already agree', () => {
     const { container } = render(<Rulebook />);
-    expect(container.querySelectorAll('.insert-gap').length).toBe(2);
+    const lines = [...container.querySelectorAll('.insert-gap')].map((n) => n.textContent);
+    expect(lines.length).toBe(4);
+    for (const words of [
+      'only through 24 weeks', // Rotarix
+      'only through 32 weeks', // RotaTeq
+      'does not start ActHIB before 2 months',
+      'does not start PedvaxHIB before 2 months',
+    ]) {
+      expect(lines.filter((line) => line.includes(words)).length).toBe(1);
+    }
   });
 });
