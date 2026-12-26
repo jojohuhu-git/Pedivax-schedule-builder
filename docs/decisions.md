@@ -330,9 +330,20 @@ ranks by remaining gaps first, then injections, matching `plan.js`'s own `isBett
 
 ## Still open
 
-- **Re-fetch Pfizer's Prevnar 13 discontinuation letter** to confirm 30 April 2024 from
-  a sentence rather than a document title.
-- **Snapshotting the CDC 2025 quotes into the data file** so the app does not depend on a
-  live URL whose contents can be replaced.
-- **The 16 single-antigen brand rules still need their inserts read.** The rule for how
-  to do it is settled above; the reading has not been done.
+Nothing as of 2026-12-25. The three items that stood here are settled:
+
+- **Prevnar 13's exact date:** dropped by the owner on 2026-09-29. The year is enough.
+- **Saved copies of the CDC 2025 quotes:** every CDC source in `sources.js` has one in
+  `docs/updates/sources/`.
+- **Package labels for the single-antigen brands:** all 24 were read on 2026-09-25. All 32
+  brands in use were read again on 2026-12-25, and no dose or age used by the planner changed.
+
+## Package labels must be the manufacturer's own (2026-12-25)
+
+Six label links (Engerix-B, Havrix, Recombivax HB, Boostrix, Pediarix, M-M-R II) opened copies
+posted by companies that repackage vaccines, one of them from 2010. They now open the
+manufacturer's label. Each label in `sources.js` records its `publisher`, and
+`sources.test.js` fails if that is not a manufacturer.
+
+The ActHIB and PedvaxHIB labels start at 2 months, while CDC/ACIP allows 6 weeks. The rulebook
+now says so. The planner still follows CDC/ACIP.

@@ -8,6 +8,9 @@
 // `tier`: 'organization' (CDC/ACIP/AAP/immunize.org) or 'insert' (FDA package
 // insert). sources.test.js enforces that no 'insert' fact narrows a rule an
 // organization has already made — an insert may only fill a gap.
+//
+// `publisher` (package inserts only): the company that posted the label on DailyMed. It must be the
+// manufacturer. DailyMed also lists copies from repackagers, which can be years out of date.
 export const SOURCES = {
   cdc2025HepbNotes: {
     label: 'CDC Child Immunization Schedule Notes, 2025 — Hepatitis B',
@@ -32,16 +35,18 @@ export const SOURCES = {
   },
   insertEngerixB: {
     label: 'Engerix-B package insert (DailyMed)',
-    edition: 'label revision 3/2010 — unusually old, flagged to re-check',
-    url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=4d930f24-4ddb-488d-9e79-3f495972733b&type=display',
-    snapshot: '2026-09-25-hepb-inserts.md',
+    edition: 'label revision 5/2026',
+    url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=2ec65f7e-4aa2-4b41-b578-885ea59d6e9d&type=display',
+    snapshot: '2026-12-25-manufacturer-labels.md',
+    publisher: 'GlaxoSmithKline Biologicals SA',
     tier: 'insert',
   },
   insertRecombivaxHB: {
     label: 'Recombivax HB package insert (DailyMed)',
-    edition: 'label revision 6/2021',
-    url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f1ad4bca-839d-41cd-a132-a6984780912e&type=display',
-    snapshot: '2026-09-25-hepb-inserts.md',
+    edition: 'label revision 10/2024',
+    url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=b5bd99e4-569d-48d5-ba75-16e69f8c409a&type=display',
+    snapshot: '2026-12-25-manufacturer-labels.md',
+    publisher: 'Merck Sharp & Dohme LLC',
     tier: 'insert',
   },
   cdc2025RvNotes: {
@@ -63,6 +68,7 @@ export const SOURCES = {
     edition: 'label revision 1/2024',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f3182470-1965-4e20-dbaf-e3506f893ea5&type=display',
     snapshot: '2026-09-25-rotavirus.md',
+    publisher: 'GlaxoSmithKline Biologicals SA',
     tier: 'insert',
   },
   insertRotaTeq: {
@@ -70,6 +76,7 @@ export const SOURCES = {
     edition: 'label revision 5/2026',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=aaf3b24e-85fd-43ee-b657-2ee4df312ec3&type=display',
     snapshot: '2026-09-25-rotavirus.md',
+    publisher: 'Merck Sharp & Dohme LLC',
     tier: 'insert',
   },
   cdc2025HibNotes: {
@@ -90,7 +97,8 @@ export const SOURCES = {
     label: 'ActHIB package insert (DailyMed)',
     edition: 'label revision 5/2026',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=8143d01c-4911-40db-95b2-47f3ebea2a7d&type=display',
-    snapshot: '2026-09-25-hib.md',
+    snapshot: '2026-12-25-manufacturer-labels.md',
+    publisher: 'Sanofi Vaccines US Inc.',
     tier: 'insert',
   },
   insertHiberix: {
@@ -98,13 +106,15 @@ export const SOURCES = {
     edition: 'label revision January 21, 2025',
     url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=745ff8df-1618-4b76-9aa1-6f42752c0dda',
     snapshot: '2026-09-25-hib.md',
+    publisher: 'GlaxoSmithKline Biologicals SA',
     tier: 'insert',
   },
   insertPedvaxHIB: {
     label: 'PedvaxHIB package insert (DailyMed)',
-    edition: 'label revision April 2023',
+    edition: 'label revision 10/2024',
     url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9dff46c6-4b15-4d10-aca6-d5ef3735a530',
-    snapshot: '2026-09-25-hib.md',
+    snapshot: '2026-12-25-manufacturer-labels.md',
+    publisher: 'Merck Sharp & Dohme LLC',
     tier: 'insert',
   },
   cdc2025MenBNotes: {
@@ -119,6 +129,7 @@ export const SOURCES = {
     edition: 'label revision 8/2024',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f70cf2fc-6e6d-4a74-9f7a-db8fec072fd7&type=display',
     snapshot: '2026-09-25-menb.md',
+    publisher: 'GlaxoSmithKline Biologicals SA',
     tier: 'insert',
   },
   // The pentavalent MenABCWY products (item E, 2026-09-29). Snapshot:
@@ -159,6 +170,7 @@ export const SOURCES = {
     edition: 'label revision 1/2026',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bcaf5f75-caaf-41fd-875b-5800310070d1&type=display',
     snapshot: '2026-09-25-menb.md',
+    publisher: 'Wyeth Pharmaceutical Division of Wyeth Holdings LLC',
     tier: 'insert',
   },
   cdc2025PcvNotes: {
@@ -187,6 +199,7 @@ export const SOURCES = {
     edition: 'label revision 4/2023',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=d4e2cf51-e6a8-4103-bb1d-6120c6474ff8&type=display',
     snapshot: '2026-09-25-pcv.md',
+    publisher: 'Wyeth Pharmaceutical Division of Wyeth Holdings LLC',
     tier: 'insert',
   },
   insertVaxneuvance: {
@@ -194,6 +207,7 @@ export const SOURCES = {
     edition: 'label revision 6/2026',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=1158fa93-ef41-4a29-8252-9251f94c53c8&type=display',
     snapshot: '2026-09-25-pcv.md',
+    publisher: 'Merck Sharp & Dohme LLC',
     tier: 'insert',
   },
   cdc2025DtapNotes: {
@@ -215,6 +229,7 @@ export const SOURCES = {
     edition: 'label revision 8/2026',
     url: 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06f34d0f-4e72-41d3-967f-8abf3f2005c1',
     snapshot: '2026-09-25-dtap.md',
+    publisher: 'Sanofi Vaccines US Inc.',
     tier: 'insert',
   },
   insertInfanrix: {
@@ -222,6 +237,7 @@ export const SOURCES = {
     edition: 'label revision 5/2026',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=de16dd6a-859b-4180-c6af-f930be14f26a&type=display',
     snapshot: '2026-09-25-dtap.md',
+    publisher: 'GlaxoSmithKline Biologicals SA',
     tier: 'insert',
   },
   cdc2025IpvNotes: {
@@ -243,13 +259,15 @@ export const SOURCES = {
     edition: 'label revision 6/2026',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=34a647f5-8728-451b-b918-94c8acd15974&type=display',
     snapshot: '2026-09-25-ipv.md',
+    publisher: 'Sanofi Vaccines US Inc.',
     tier: 'insert',
   },
   insertPediarix: {
     label: 'Pediarix package insert (DailyMed)',
-    edition: 'label revision 9/2026',
-    url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=dd047022-e51c-4aa1-bd68-bc23161c3ce3&type=display',
-    snapshot: '2026-09-25-dtap-ipv-combos.md',
+    edition: 'label revision 5/2026',
+    url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=b63c4c7d-3dbf-419d-84cc-2c1957b92be7&type=display',
+    snapshot: '2026-12-25-manufacturer-labels.md',
+    publisher: 'GlaxoSmithKline Biologicals SA',
     tier: 'insert',
   },
   izPediarix: {
@@ -264,6 +282,7 @@ export const SOURCES = {
     edition: 'label revision 4/2026',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=67d5c665-ca88-49ba-b7d3-7145d9878cf0&type=display',
     snapshot: '2026-09-25-dtap-ipv-combos.md',
+    publisher: 'Sanofi Vaccines US Inc.',
     tier: 'insert',
   },
   izPentacel: {
@@ -278,6 +297,7 @@ export const SOURCES = {
     edition: 'label revision 4/2026',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=3ed8472a-c6eb-4076-9d66-025ede589e3d&type=display',
     snapshot: '2026-09-25-dtap-ipv-combos.md',
+    publisher: 'MSP Vaccine Company',
     tier: 'insert',
   },
   izVaxelis: {
@@ -331,9 +351,10 @@ export const SOURCES = {
   },
   insertMMRII: {
     label: 'M-M-R II package insert (DailyMed)',
-    edition: 'label revision 6/2026',
-    url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=252968ca-c714-4c1c-9e60-0b699cb9362f&type=display',
-    snapshot: '2026-09-25-mmr-varicella.md',
+    edition: 'label revision 12/2026',
+    url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=0a9e384f-e717-436b-b9a0-15e53cef0862&type=display',
+    snapshot: '2026-12-25-manufacturer-labels.md',
+    publisher: 'Merck Sharp & Dohme LLC',
     tier: 'insert',
   },
   insertPriorix: {
@@ -341,6 +362,7 @@ export const SOURCES = {
     edition: 'label revision 11/2025',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=95c6fdb6-b587-4413-92f9-d592b9f7a23e&type=display',
     snapshot: '2026-09-25-mmr-varicella.md',
+    publisher: 'GlaxoSmithKline Biologicals SA',
     tier: 'insert',
   },
   insertVarivax: {
@@ -348,6 +370,7 @@ export const SOURCES = {
     edition: 'label revision 8/2026',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=524cf052-e90e-4595-af0a-608edbe9bd31&type=display',
     snapshot: '2026-09-25-mmr-varicella.md',
+    publisher: 'Merck Sharp & Dohme LLC',
     tier: 'insert',
   },
   insertProQuad: {
@@ -355,6 +378,7 @@ export const SOURCES = {
     edition: 'label revision 11/2025',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=73eae9fc-507b-4c9c-883d-63eb2e3cc6f6&type=display',
     snapshot: '2026-09-25-mmr-varicella.md',
+    publisher: 'Merck Sharp & Dohme LLC',
     tier: 'insert',
   },
   cdc2025HepaNotes: {
@@ -373,9 +397,10 @@ export const SOURCES = {
   },
   insertHavrix: {
     label: 'Havrix package insert (DailyMed)',
-    edition: 'label revision 11/2013 — unusually old, flagged to re-check',
-    url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=135ff1b4-c21f-4df1-97be-9475680e9e44&type=display',
-    snapshot: '2026-09-25-hepa.md',
+    edition: 'label revision 5/2026',
+    url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f9499a4d-1288-4bd3-9d59-1d72092c38cd&type=display',
+    snapshot: '2026-12-25-manufacturer-labels.md',
+    publisher: 'GlaxoSmithKline Biologicals SA',
     tier: 'insert',
   },
   insertVaqta: {
@@ -383,6 +408,7 @@ export const SOURCES = {
     edition: 'label revision 9/2025',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=89191ae9-7f2b-4206-8397-bf7fce3436ac&type=display',
     snapshot: '2026-09-25-hepa.md',
+    publisher: 'Merck Sharp & Dohme LLC',
     tier: 'insert',
   },
   cdc2025TdapNotes: {
@@ -404,13 +430,15 @@ export const SOURCES = {
     edition: 'label revision 8/2026',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=a41b7601-34f2-4a88-a406-f53011fb7de1&type=display',
     snapshot: '2026-09-25-tdap.md',
+    publisher: 'Sanofi Vaccines US Inc.',
     tier: 'insert',
   },
   insertBoostrix: {
     label: 'Boostrix package insert (DailyMed)',
-    edition: 'label revision 3/2025',
-    url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=c3c03458-942c-4565-8a9c-1901bb0d2db0&type=display',
-    snapshot: '2026-09-25-tdap.md',
+    edition: 'label revision 7/2026',
+    url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=cd98bff9-4602-4268-d68d-029a14a5513b&type=display',
+    snapshot: '2026-12-25-manufacturer-labels.md',
+    publisher: 'GlaxoSmithKline Biologicals SA',
     tier: 'insert',
   },
   cdc2025HpvNotes: {
@@ -425,6 +453,7 @@ export const SOURCES = {
     edition: 'label revision 3/2025',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=a21f4f4b-b891-4f25-b747-cb9ec7d865d6&type=display',
     snapshot: '2026-09-25-hpv.md',
+    publisher: 'Merck Sharp & Dohme LLC',
     tier: 'insert',
   },
   cdc2025MenacwyNotes: {
@@ -453,6 +482,7 @@ export const SOURCES = {
     edition: 'label revision 3/2025',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=2dc730d5-55fd-4e98-8c8a-daa7d8f872b0&type=display',
     snapshot: '2026-09-25-menacwy.md',
+    publisher: 'GlaxoSmithKline Biologicals SA',
     tier: 'insert',
   },
   insertMenQuadfi: {
@@ -460,6 +490,7 @@ export const SOURCES = {
     edition: 'label revision 4/2026',
     url: 'https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=ab1c3318-578e-4d0c-a21e-fc6df07e9fb7&type=display',
     snapshot: '2026-09-25-menacwy.md',
+    publisher: 'Sanofi Vaccines US Inc.',
     tier: 'insert',
   },
 };

@@ -149,3 +149,35 @@ describe('sources — a package insert can fill a gap but never narrow an organi
     }
   );
 });
+
+// 2026-12-25: six label links opened copies posted by companies that repackage
+// vaccines. The Engerix-B copy was from 2010 and did not even contain the
+// sentence quoted from it. DailyMed lists those copies beside the
+// manufacturer's own label, so each label now records who published it.
+describe('sources — every package insert is the manufacturer\'s own label', () => {
+  const MANUFACTURERS = [
+    'GlaxoSmithKline Biologicals SA',
+    'Merck Sharp & Dohme LLC',
+    'MSP Vaccine Company',
+    'Sanofi Vaccines US Inc.',
+    'Wyeth Pharmaceutical Division of Wyeth Holdings LLC',
+  ];
+  const REPACKAGER_COPIES = [
+    '4d930f24-4ddb-488d-9e79-3f495972733b', // Engerix-B, Dispensing Solutions, 2010
+    '135ff1b4-c21f-4df1-97be-9475680e9e44', // Havrix, Dispensing Solutions, 2013
+    'f1ad4bca-839d-41cd-a132-a6984780912e', // Recombivax HB, A-S Medication
+    'c3c03458-942c-4565-8a9c-1901bb0d2db0', // Boostrix, A-S Medication
+    'dd047022-e51c-4aa1-bd68-bc23161c3ce3', // Pediarix, A-S Medication
+    '252968ca-c714-4c1c-9e60-0b699cb9362f', // M-M-R II, A-S Medication
+  ];
+  const inserts = Object.entries(SOURCES).filter(([, s]) => s.tier === 'insert');
+
+  it('has labels to check at all', () => {
+    expect(inserts.length).toBeGreaterThan(20);
+  });
+
+  it.each(inserts)('%s names its manufacturer and does not link to a repackager', (_key, source) => {
+    expect(MANUFACTURERS).toContain(source.publisher);
+    for (const id of REPACKAGER_COPIES) expect(source.url).not.toContain(id);
+  });
+});

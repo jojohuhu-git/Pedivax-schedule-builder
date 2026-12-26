@@ -39,7 +39,7 @@ export const PRODUCTS = [
         claim:
           'Licensed for infants and children birth through 19 years on a 0-, 1-, 6-month schedule.',
         source: 'insertEngerixB',
-        verified: '2026-09-25',
+        verified: '2026-12-25',
         quote:
           'Primary immunization for infants ... children (birth through 10 years) ... ' +
           'consists of a series of 3 doses (0.5 mL each) given on a 0-, 1-, and 6-month schedule.',
@@ -63,7 +63,7 @@ export const PRODUCTS = [
       {
         claim: 'Licensed birth through 19 years on a 0-, 1-, 6-month schedule.',
         source: 'insertRecombivaxHB',
-        verified: '2026-09-25',
+        verified: '2026-12-25',
         quote: 'A series of 3 doses (0.5 mL each) given on a 0-, 1-, and 6-month schedule.',
       },
     ],
@@ -132,7 +132,7 @@ export const PRODUCTS = [
     covers: [{ series: 'Hib', doses: [1, 4] }],
     minAgeDays: 42,
     maxAgeDays: null,
-    insertMinAgeDays: null,
+    insertMinAgeDays: 61,
     lineage: null,
     setsSeriesLength: { Hib: 4 },
     restrictions: [],
@@ -143,10 +143,16 @@ export const PRODUCTS = [
           "This product's own insert puts the booster at 15-18 months; CDC/ACIP allows " +
           'it as early as 12 months and governs, so a 12-month booster is still valid.',
         source: 'insertActHIB',
-        verified: '2026-09-25',
+        verified: '2026-12-25',
         quote:
           'A three-dose primary series administered at 2, 4, and 6 months of age. ' +
           'A single booster dose administered at 15-18 months of age.',
+      },
+      {
+        claim: 'The label is for children 2 months through 5 years of age.',
+        source: 'insertActHIB',
+        verified: '2026-12-25',
+        quote: 'ActHIB is approved for use in children 2 months through 5 years of age.',
       },
     ],
   },
@@ -190,7 +196,7 @@ export const PRODUCTS = [
     covers: [{ series: 'Hib', doses: [1, 4] }],
     minAgeDays: 42,
     maxAgeDays: null,
-    insertMinAgeDays: 42,
+    insertMinAgeDays: 61,
     lineage: null,
     setsSeriesLength: { Hib: 3 },
     restrictions: [],
@@ -199,14 +205,23 @@ export const PRODUCTS = [
       {
         claim:
           '2-dose primary series (2 and 4 months) plus a booster at 12-15 months, at ' +
-          'least 2 months after dose 2 — matches CDC/ACIP exactly, no gap.',
+          'least 2 months after dose 2 — the same doses and timing as CDC/ACIP.',
         source: 'insertPedvaxHIB',
-        verified: '2026-09-25',
+        verified: '2026-12-25',
         quote:
           'Infants 2 to 14 months of age should receive a 0.5 mL dose of vaccine ' +
           'ideally beginning at 2 months of age followed by a 0.5 mL dose 2 months ' +
           'later ... a booster dose (0.5 mL) should be administered at 12 to 15 ' +
           'months of age, but not earlier than 2 months after the second dose.',
+      },
+      {
+        claim: "The label is for children 2 to 71 months of age. It also warns against use before 6 weeks, the same floor CDC/ACIP sets.",
+        source: 'insertPedvaxHIB',
+        verified: '2026-12-25',
+        quote:
+          'Liquid PedvaxHIB is indicated for routine vaccination against invasive disease caused by ' +
+          'Haemophilus influenzae type b in infants and children 2 to 71 months of age. ... Liquid ' +
+          'PedvaxHIB IS NOT RECOMMENDED FOR USE IN INFANTS YOUNGER THAN 6 WEEKS OF AGE',
       },
     ],
   },
@@ -434,7 +449,7 @@ export const PRODUCTS = [
           'Licensed 12 months and older; 2-dose series at 12-15 months and 4-6 ' +
           'years — matches CDC/ACIP exactly, no gap.',
         source: 'insertMMRII',
-        verified: '2026-09-25',
+        verified: '2026-12-25',
         quote:
           'The first dose is administered at 12 to 15 months of age. A second dose ' +
           'is administered at 4 to 6 years of age.',
@@ -580,7 +595,7 @@ export const PRODUCTS = [
           "months later — CDC/ACIP sets no ceiling on the interval, so the insert's " +
           'own 12-month ceiling is not a gap.',
         source: 'insertHavrix',
-        verified: '2026-09-25',
+        verified: '2026-12-25',
         quote:
           'A single 0.5-mL dose and a 0.5-mL booster dose administered between 6 to ' +
           '12 months later.',
@@ -657,7 +672,7 @@ export const PRODUCTS = [
           "Licensed from 10 years of age — a year wider than CDC/ACIP's 11-year " +
           'routine age, not narrower, so no gap.',
         source: 'insertBoostrix',
-        verified: '2026-09-25',
+        verified: '2026-12-25',
         quote:
           'Active booster immunization against tetanus, diphtheria, and pertussis ' +
           'in individuals aged 10 years and older.',
@@ -781,7 +796,7 @@ export const PRODUCTS = [
           'Licensed 6 weeks through 6 years (prior to 7th birthday); three doses, ' +
           'all at 2, 4, 6 months.',
         source: 'insertPediarix',
-        verified: '2026-09-25',
+        verified: '2026-12-25',
         quote:
           'PEDIARIX may be given as early as 6 weeks of age through 6 years of age ' +
           '(prior to the seventh birthday). Three doses (0.5 mL each) administered ' +
