@@ -23,7 +23,7 @@ describe('seasonal guidance', () => {
     expect(textOf('Flu')).toMatch(/2 doses, at least 4 weeks apart/);
     expect(textOf('Flu')).toMatch(/fewer than 2 flu doses in all past seasons/);
     expect(textOf('Flu')).toMatch(/unknown history/);
-    expect(textOf('Flu')).toMatch(/turns 9/);
+    expect(textOf('Flu')).toMatch(/turns 9 years old between the 2 doses/);
     expect(fact('Flu').quote).toMatch(/2 doses, separated by at least 4 weeks/);
   });
 
