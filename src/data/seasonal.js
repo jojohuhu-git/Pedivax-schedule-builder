@@ -15,7 +15,7 @@ export const SEASONAL = [
     points: [
       'Every year from 6 months of age.',
       'Ages 6 months–8 years: 2 doses, at least 4 weeks apart, if fewer than 2 flu doses in all past seasons, or unknown history.',
-      'Still give dose 2 if the child turns 9 in between.',
+      'If the child turns 9 years old between the 2 doses, still give dose 2.',
       'Everyone else: 1 dose.',
     ],
     source: 'aapSeasonal2026',
